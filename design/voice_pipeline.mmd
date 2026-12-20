@@ -1,0 +1,11 @@
+%% The Chapter 9 Pipecat pipeline
+flowchart LR
+  mic[input: mic] --> stt[stt: ears]
+  stt --> ua[user aggregator]
+  ua --> llm[llm: brain]
+  llm --> tts[tts: mouth]
+  tts --> out[output: speaker]
+  out --> aa[assistant aggregator]
+  ua -.-> ctx[(context)]
+  aa -.-> ctx
+  ctx -.-> llm

@@ -1,0 +1,18 @@
+%% Booking tables (Chapter 10)
+erDiagram
+  BOOKINGS ||--o{ SLOTS : "has nights"
+  BOOKINGS {
+    text booking_id PK "HK-1001"
+    text resource_id "room 104"
+    text guest_name
+    text phone_last4 "4 digits only"
+    text start_date
+    text end_date
+    text status "confirmed or cancelled"
+    text request_key UK "same ask, same id"
+  }
+  SLOTS {
+    text resource_id "UNIQUE with slot"
+    text slot "one night"
+    text booking_id FK
+  }

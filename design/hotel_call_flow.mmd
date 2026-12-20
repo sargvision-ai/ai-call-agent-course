@@ -1,0 +1,16 @@
+%% Hotel Kanchan booking call (Chapter 3)
+%% Open in mermaid.live, GitHub, draw.io
+flowchart TD
+  A[Call starts] --> B[Say: I am an AI]
+  B --> C{What do they want?}
+  C -->|book| D[Ask dates, guests]
+  C -->|cancel| X[Ask booking id]
+  X --> Y[cancel_booking]
+  C -->|wants a person| H[transfer_to_human]
+  D --> E[check_availability]
+  E -->|no rooms| D
+  E -->|free| F[Price, name, last 4 digits]
+  F --> G{Read back. Yes?}
+  G -->|no| D
+  G -->|yes| I[book_room]
+  I --> J[Booking id + how to pay]

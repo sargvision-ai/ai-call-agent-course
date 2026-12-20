@@ -1,0 +1,20 @@
+{
+  "_note": "Fictional venues in Bengaluru. All prices are example values for practice, not real rates.",
+  "hold_hours": 24,
+  "venues": [
+    {"id": "V1", "name": "Lakeview Hall", "area": "Hebbal", "capacity": 60,
+     "price_per_day": 45000, "has_projector": true, "lunch_per_person": 650},
+    {"id": "V2", "name": "Cedar Room", "area": "Koramangala", "capacity": 35,
+     "price_per_day": 28000, "has_projector": true, "lunch_per_person": 550},
+    {"id": "V3", "name": "Banyan Court", "area": "Whitefield", "capacity": 80,
+     "price_per_day": 52000, "has_projector": false, "lunch_per_person": 600},
+    {"id": "V4", "name": "Skyline Studio", "area": "MG Road", "capacity": 45,
+     "price_per_day": 39000, "has_projector": true, "lunch_per_person": 700}
+  ],
+  "extras": {
+    "projector": {"price": 3000, "unit": "per day", "note": "Only for venues without a built-in projector"},
+    "tea_breaks": {"price": 120, "unit": "per person"},
+    "mic_set": {"price": 1500, "unit": "per day"}
+  },
+  "tax_rate_note": "Quotes are shown before GST. The venue adds tax on its final invoice."
+}

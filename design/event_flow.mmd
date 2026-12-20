@@ -1,0 +1,12 @@
+%% Capstone: corporate event booking
+flowchart TD
+  ask[Ask date, people, needs]
+  ask --> find[find_venues]
+  find -->|none fit| ask
+  find --> quote[quote: price before GST]
+  quote --> who[Name, last 4, company]
+  who --> hold{Hold it?}
+  hold -->|yes| h[hold_booking: 24 h]
+  h --> conf{Confirm?}
+  conf -->|yes| c[confirm_booking]
+  conf -->|later| free[Hold ends, venue free]

@@ -1,0 +1,50 @@
+{
+  "_note": "Fictional businesses. All prices are example values for practice, not real rates.",
+  "hotel_kanchan": {
+    "name": "Hotel Kanchan",
+    "city": "Siliguri",
+    "check_in_time": "12:00",
+    "check_out_time": "11:00",
+    "room_types": {
+      "standard": {"price_per_night": 1800, "max_guests": 2, "description": "Queen bed, fan and AC, city view"},
+      "deluxe": {"price_per_night": 2500, "max_guests": 3, "description": "King bed, AC, hill view, tea kettle"},
+      "family": {"price_per_night": 4200, "max_guests": 4, "description": "Two rooms joined, AC, sofa, hill view"}
+    },
+    "rooms": [
+      {"id": "101", "type": "standard", "floor": 1},
+      {"id": "102", "type": "standard", "floor": 1},
+      {"id": "103", "type": "standard", "floor": 1},
+      {"id": "104", "type": "deluxe", "floor": 1},
+      {"id": "105", "type": "deluxe", "floor": 1},
+      {"id": "106", "type": "deluxe", "floor": 1},
+      {"id": "201", "type": "family", "floor": 2},
+      {"id": "202", "type": "family", "floor": 2}
+    ],
+    "payment_rule": "Please pay at the hotel desk, or through the official payment link the manager sends you. We never take card or UPI details on the phone."
+  },
+  "green_nest_pg": {
+    "name": "Green Nest PG",
+    "city": "Bengaluru",
+    "sharing_types": {
+      "single": {"rent_per_month": 14000, "beds_per_room": 1},
+      "double": {"rent_per_month": 9500, "beds_per_room": 2},
+      "triple": {"rent_per_month": 7500, "beds_per_room": 3}
+    },
+    "food_per_month": 3500,
+    "deposit_rule": {"months_of_rent": 1, "text": "Deposit is one month of rent, returned when you leave with one month's notice."},
+    "beds": [
+      {"id": "S1-A", "room": "S1", "sharing": "single"},
+      {"id": "S2-A", "room": "S2", "sharing": "single"},
+      {"id": "D1-A", "room": "D1", "sharing": "double"},
+      {"id": "D1-B", "room": "D1", "sharing": "double"},
+      {"id": "D2-A", "room": "D2", "sharing": "double"},
+      {"id": "D2-B", "room": "D2", "sharing": "double"},
+      {"id": "D3-A", "room": "D3", "sharing": "double"},
+      {"id": "D3-B", "room": "D3", "sharing": "double"},
+      {"id": "T1-A", "room": "T1", "sharing": "triple"},
+      {"id": "T1-B", "room": "T1", "sharing": "triple"},
+      {"id": "T1-C", "room": "T1", "sharing": "triple"},
+      {"id": "T2-A", "room": "T2", "sharing": "triple"}
+    ]
+  }
+}
