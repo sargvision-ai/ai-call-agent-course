@@ -14,6 +14,7 @@ pip install -r requirements.txt
 copy .env.example .env          (Windows)
 cp .env.example .env            (Mac)
 python 00_setup/hello.py
+python doctor.py               (checks your setup and prints any fixes)
 ```
 
 With `SARVAM_API_KEY=mock` in `.env`, everything except Chapter 9's browser
@@ -53,7 +54,28 @@ review what it builds in `my_agent/`, then run the chapter's check, e.g.
 | checks | Done-when checks for `my_agent` (`--reference` runs them on the answer key) | yes |
 | design | Mermaid diagrams (open at mermaid.live, or view on GitHub) | |
 | solutions | Answer keys for the Chapter 3 and 12 builds | |
+| doctor.py | The setup doctor: `python doctor.py` | yes |
+| checks/catch_up.py | Fell behind? `python checks/catch_up.py 10` copies a working answer into `my_agent` and keeps yours as `.mine` | yes |
 
 Every agent from Chapter 10 on runs three ways: in the terminal, with
 `--demo` (the book's sample call), or with `--voice` (browser room at
 http://localhost:7860).
+
+## The final stack
+
+| Part | Company or tool | Why |
+|---|---|---|
+| Ears, brain, mouth | Sarvam AI (saaras, sarvam-105b, Bulbul) | Indian languages; allows under-18 use with a parent's consent and guidance |
+| Agent server | Pipecat 1.19.0 | Open source; browser test room with no account |
+| Phone line (Chapter 14, optional) | Plivo | Built into Pipecat; Indian numbers after business KYC |
+| Public address for phone tests | Cloudflare quick tunnel | Free, no account; testing only |
+
+## Stuck?
+
+1. Read the last line of the error.
+2. Run `python doctor.py`.
+3. See the chapter's "What went wrong?" box and Appendix B in the book.
+4. Ask your AI coding partner with the "Fix an error" card (`prompts/ch03.md`, card 3). Never paste `.env`.
+5. Ask a classmate, teacher or mentor.
+6. Ask in [Discussions](https://github.com/sargvision-ai/ai-call-agent-course/discussions). Never post a key or anyone's personal details.
+

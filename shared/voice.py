@@ -160,5 +160,8 @@ def start_voice_server() -> None:
     logger.remove()
     logger.add(sys.stderr, level="INFO")      # hide Pipecat's step-by-step debug lines
     from pipecat.runner.run import main
-    print("Open http://localhost:7860 in Chrome, press Connect, and allow the microphone.")
+    if "-t" in sys.argv or "--transport" in sys.argv:
+        print("Phone mode: keep this window open. Calls arrive through your tunnel (Chapter 14).")
+    else:
+        print("Open http://localhost:7860 in Chrome, press Connect, and allow the microphone.")
     main()

@@ -1,22 +1,24 @@
-Test run 2026-12-21 01:03  |  Python 3.12.3  |  Linux  |  practice mode (no network)
+Test run 2026-12-22 10:07  |  Python 3.12.3  |  Linux  |  practice mode (no network)
 
-PASS    0.8s  python samples/make_samples.py --mock
+PASS    0.2s  python samples/make_samples.py --mock
 PASS    0.0s  python 00_setup/hello.py
 PASS    0.0s  python 01_python_basics/basics.py
-PASS    2.5s  python 02_sound/record_and_plot.py
+PASS    1.4s  python 02_sound/record_and_plot.py
 PASS    0.1s  python 03_speech_to_text/transcribe.py --mock
 PASS    0.1s  python 04_llm_chat/chat.py --demo --mock
 PASS    0.1s  python 05_text_to_speech/speak.py --mock
-PASS    0.7s  python 06_voice_loop/push_to_talk.py --mock --file samples/caller_booking.wav
-PASS    2.8s  python 07_realtime_agent/agent.py --check
+PASS    0.6s  python 06_voice_loop/push_to_talk.py --mock --file samples/caller_booking.wav
+PASS    1.5s  python 07_realtime_agent/agent.py --check
 PASS    0.1s  python 08_tools_booking/agent_booking.py --demo --mock
 PASS    0.1s  python 08_tools_booking/agent_booking.py --pg --demo --mock
 PASS    0.1s  python 09_memory/agent_memory.py --demo --mock
 PASS    0.1s  python 10_safety/agent_safe.py --demo --mock
-PASS    0.7s  python 11_speed/measure.py --mock
+PASS    0.6s  python 11_speed/measure.py --mock
 PASS    0.1s  python 13_capstone_events/agent_events.py --demo --mock
 PASS    0.1s  python tests/test_rules.py
 PASS    0.2s  python tests/test_call_flows.py
+PASS   17.3s  python tests/test_phone.py
+PASS    0.8s  python tests/test_helpers.py
 PASS    0.0s  python checks/check_ch03.py --reference
 PASS    0.0s  python checks/check_ch07.py --reference
 PASS    0.1s  python checks/check_ch10.py --reference
@@ -24,4 +26,4 @@ PASS    0.0s  python checks/check_ch12.py --reference
 PASS    0.1s  python checks/check_ch15.py --reference
 PASS  browser test room starts (GET http://localhost:7860/client/ -> 200, Pipecat UI)
 
-23 of 23 passed
+25 of 25 passed

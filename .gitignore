@@ -1,7 +1,11 @@
 .env
 .venv*/
 __pycache__/
+*.pyc
 output/
 *.sqlite
+*.sqlite-*
+*.mine
 handoffs.txt
 .DS_Store
+my_agent/*.py
