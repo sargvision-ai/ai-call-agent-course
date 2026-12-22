@@ -22,7 +22,7 @@ mentor's company can.
 
 ## Steps (with the adult's account)
 
-1. Add these lines to `.env` (the ID and token are on the Plivo console home page):
+1. Add these lines to `.env` (the ID and token are on the Plivo console home page, cx.plivo.com):
 
    ```
    AUDIO_RATE=8000
@@ -30,7 +30,7 @@ mentor's company can.
    PLIVO_AUTH_TOKEN=paste-the-auth-token-here
    ```
 
-2. Install `cloudflared` (search "Cloudflare Quick Tunnels"), then in one terminal:
+2. Install `cloudflared` from try.cloudflare.com, then in one terminal:
 
    ```
    cloudflared tunnel --url http://localhost:7860

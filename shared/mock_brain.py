@@ -169,6 +169,8 @@ def _hotel_rules(messages, text, tool_names):
         return _say(f"Shall I book {room['type'].title()} Room {room['room_id']} from "
                     f"{nice(offer['date_from'])} to {nice(offer['date_to'])}, total {rupees(room['total'])}, "
                     f"for {name}? Please say yes or no.")
+    if re.search(r"\b(do you have|is there|are there)\b", text, re.I):   # a question the data can't answer
+        return _say("I don't know that, sorry. I can ask the front desk to call you back with the answer.")
     return _say("I can help you book a room. Which dates would you like, and for how many guests?")
 
 

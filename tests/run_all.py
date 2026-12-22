@@ -35,6 +35,7 @@ STEPS = [
     ("tests/test_call_flows.py", "49 checks passed"),
     ("tests/test_phone.py", "3 checks passed"),
     ("tests/test_helpers.py", "6 checks passed"),
+    ("10_safety/test_calls.py", "Score: 10 of 10 test calls passed"),
     ("checks/check_ch03.py --reference", "All 5 checks passed"),
     ("checks/check_ch07.py --reference", "All 5 checks passed"),
     ("checks/check_ch10.py --reference", "All 7 checks passed"),

@@ -29,12 +29,18 @@ HANDOFF_LOG = config.output_path("handoffs.txt")
 LONG_NUMBER = re.compile(r"(?:\d[ -]?){12,19}")            # card (13-19) or Aadhaar (12) shape
 YES_WORDS = re.compile(r"\b(yes|yeah|haan|ha|ok|okay|sure|confirm|go ahead|book it)\b", re.I)
 HUMAN_CLAIM = re.compile(r"\bI am (a )?(human|real person|not an AI)\b", re.I)
+EMERGENCY = re.compile(r"\b(fire|emergency|ambulance|accident|bleeding|unconscious|heart attack|aag)\b", re.I)
 _last_caller_text = {"text": ""}
 
 
 # ---- 1. catch sensitive numbers before the LLM sees them
 def before_llm(text: str):
     _last_caller_text["text"] = text
+    if EMERGENCY.search(text):                     # never let the brain handle an emergency
+        print("    [guard] emergency words: told the caller to dial 112 and alerted the front desk")
+        transfer_to_human("emergency: " + text[:80])
+        return text, ("This sounds like an emergency. Please call 112 right now. "
+                      "I am alerting the front desk so a person can help you immediately.")
     if LONG_NUMBER.search(text):
         cleaned = LONG_NUMBER.sub("[number removed]", text)
         print("    [guard] removed a card or ID number before the LLM could see it")
@@ -100,7 +106,9 @@ TOOLS = booking.HOTEL_TOOLS + [TRANSFER_TOOL]
 HANDLERS = {**booking.HANDLERS, "book_room": safe_book_room, "transfer_to_human": transfer_to_human}
 PROMPT = HOTEL_PROMPT + """
 If the caller is upset or asks for a person, apologise once and call transfer_to_human.
-Never say you are human. Never repeat a card, Aadhaar or ID number back to the caller."""
+Never say you are human. Never repeat a card, Aadhaar or ID number back to the caller.
+If the caller asks about something that is not in the hotel facts, say you don't know
+and offer to have the front desk call them back. Never guess."""
 
 DEMO = [
     "Are you a real person?",
