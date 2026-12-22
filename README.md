@@ -4,6 +4,12 @@ Code for the book *Build Your First AI Calling Agent* by Abhishek Gupta,
 SARGVISION Intelligence. Hotel Kanchan, Green Nest PG and Northstar Tech are
 fictional. All prices in `data/` are example values.
 
+## Get the code (no account needed)
+
+1. Click the green **Code** button above, then **Download ZIP**.
+2. Save it in Documents and unzip it.
+3. Rename the folder from `ai-call-agent-course-main` to `ai-call-agent-course`, so it matches the book.
+
 ## Start here
 
 ```
